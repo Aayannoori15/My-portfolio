@@ -130,26 +130,13 @@ ul {
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 110px 24px 88px;
-  max-width: var(--max);
-  margin: 0 auto;
-  left: 0;
-  right: 0;
 }
 
 .hero-kicker {
-  justify-self: start;
-  max-width: 280px;
-  font-size: 12px;
-  letter-spacing: 0.22em;
+  font-size: 11px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(18, 18, 18, 0.72);
-  background: rgba(226, 226, 226, 0.72);
-  backdrop-filter: blur(6px);
-  padding: 10px 14px;
-  border-radius: 12px;
+  color: rgba(18, 18, 18, 0.7);
   animation: hero-in 0.9s ease both;
 }
 
@@ -177,33 +164,32 @@ ul {
   display: block;
 }
 
-.hero-foot {
-  justify-self: start;
+.hero-corner {
+  position: absolute;
+  left: 24px;
+  bottom: 36px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 10px;
+  max-width: min(360px, calc(100% - 48px));
   text-align: left;
-  z-index: 2;
-  max-width: 340px;
-  background: rgba(226, 226, 226, 0.78);
-  backdrop-filter: blur(8px);
-  padding: 16px 18px;
-  border-radius: 16px;
 }
 
 .hero-tag {
-  max-width: 320px;
-  font-size: clamp(15px, 2vw, 17px);
-  color: rgba(18, 18, 18, 0.82);
-  animation: hero-in 1s 0.16s ease both;
+  font-size: clamp(14px, 1.8vw, 16px);
+  line-height: 1.45;
+  color: rgba(18, 18, 18, 0.72);
+  animation: hero-in 1s 0.12s ease both;
 }
 
 .hero-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
+  margin-top: 4px;
   pointer-events: auto;
-  animation: hero-in 1s 0.24s ease both;
+  animation: hero-in 1s 0.2s ease both;
 }
 
 .btn {
@@ -233,10 +219,11 @@ ul {
 
 .scroll-hint {
   position: absolute;
-  left: 50%;
-  bottom: 28px;
+  right: 28px;
+  bottom: 36px;
+  left: auto;
   z-index: 5;
-  transform: translateX(-50%);
+  transform: none;
   width: 22px;
   height: 34px;
   border: 1.5px solid rgba(18, 18, 18, 0.35);
@@ -748,23 +735,14 @@ ul {
 }
 
 @media (max-width: 600px) {
-  .hero-overlay {
-    padding: 96px 20px 64px;
-  }
-
-  .hero-kicker,
-  .hero-foot {
-    max-width: min(100%, 320px);
-  }
-
-  .hero-foot {
-    align-items: flex-start;
-    text-align: left;
+  .hero-corner {
+    left: 20px;
+    bottom: 28px;
+    max-width: min(100%, calc(100% - 40px));
   }
 
   .hero-actions {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .hero-name {
