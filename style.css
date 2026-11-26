@@ -220,7 +220,7 @@ ul {
 .scroll-hint {
   position: absolute;
   right: 28px;
-  bottom: 36px;
+  bottom: 96px; /* clears the fixed music widget */
   left: auto;
   z-index: 5;
   transform: none;
@@ -762,5 +762,183 @@ ul {
     transition: none !important;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* —— Background music (End of Line) —— */
+.bgm {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 18, 18, 0.14);
+  background: rgba(16, 18, 22, 0.86);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  transition: box-shadow 0.25s ease;
+}
+
+.bgm:hover,
+.bgm:focus-within {
+  box-shadow: 0 10px 34px rgba(0, 229, 255, 0.22);
+}
+
+.bgm-toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #00e5ff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.bgm-toggle:hover {
+  background: rgba(0, 229, 255, 0.18);
+}
+
+.bgm-toggle:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}
+
+.bgm-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 15px;
+}
+
+.bgm-bars i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.25s ease;
+}
+
+.bgm.is-playing .bgm-bars i {
+  animation: bgm-eq 0.9s ease-in-out infinite alternate;
+}
+
+.bgm.is-playing .bgm-bars i:nth-child(1) { animation-delay: -0.6s; }
+.bgm.is-playing .bgm-bars i:nth-child(2) { animation-delay: -0.3s; }
+.bgm.is-playing .bgm-bars i:nth-child(3) { animation-delay: -0.15s; }
+.bgm.is-playing .bgm-bars i:nth-child(4) { animation-delay: -0.45s; }
+
+@keyframes bgm-eq {
+  from { height: 3px; }
+  to { height: 15px; }
+}
+
+/* Panel slides open on hover / focus / while playing */
+.bgm-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: width 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+}
+
+.bgm:hover .bgm-panel,
+.bgm:focus-within .bgm-panel,
+.bgm.is-playing .bgm-panel {
+  width: 304px;
+  padding: 0 14px 0 10px;
+  opacity: 1;
+}
+
+/* SoundCloud's own 20px player — kept visible per their embed terms, and it
+   carries the track credit back to the uploader. */
+.bgm-sc {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bgm.is-muted .bgm-volume {
+  opacity: 0.4;
+}
+
+.bgm-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 72px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #00e5ff var(--bgm-fill, 35%),
+    rgba(255, 255, 255, 0.2) var(--bgm-fill, 35%)
+  );
+  cursor: pointer;
+}
+
+.bgm-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+}
+
+.bgm-volume::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+}
+
+.bgm-volume:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .bgm {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .bgm:hover .bgm-panel,
+  .bgm:focus-within .bgm-panel,
+  .bgm.is-playing .bgm-panel {
+    width: 230px;
+  }
+
+  .bgm-volume {
+    width: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgm.is-playing .bgm-bars i {
+    animation: none;
+    height: 9px;
+  }
+
+  .bgm-panel {
+    transition: none;
   }
 }
