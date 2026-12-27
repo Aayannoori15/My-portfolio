@@ -430,6 +430,10 @@ ul {
   align-items: start;
 }
 
+.timeline-item.no-media {
+  grid-template-columns: 1fr;
+}
+
 .timeline-media {
   border-radius: 24px;
   overflow: hidden;
